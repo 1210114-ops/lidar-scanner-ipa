@@ -1,0 +1,68 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000010000000000000001 /* LiDARScannerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000001 /* LiDARScannerApp.swift */; };
+		A10000010000000000000002 /* ScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000002 /* ScannerView.swift */; };
+		A10000010000000000000003 /* ScannerMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000003 /* ScannerMode.swift */; };
+		A10000010000000000000004 /* DepthFrameProcessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000004 /* DepthFrameProcessor.swift */; };
+		A10000010000000000000005 /* LiDARSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000005 /* LiDARSessionManager.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A20000010000000000000001 /* LiDARScannerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiDARScanner/App/LiDARScannerApp.swift; sourceTree = SOURCE_ROOT; };
+		A20000010000000000000002 /* ScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiDARScanner/Features/ScannerView.swift; sourceTree = SOURCE_ROOT; };
+		A20000010000000000000003 /* ScannerMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiDARScanner/Models/ScannerMode.swift; sourceTree = SOURCE_ROOT; };
+		A20000010000000000000004 /* DepthFrameProcessor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiDARScanner/LiDAR/DepthFrameProcessor.swift; sourceTree = SOURCE_ROOT; };
+		A20000010000000000000005 /* LiDARSessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiDARScanner/LiDAR/LiDARSessionManager.swift; sourceTree = SOURCE_ROOT; };
+		A20000010000000000000006 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = LiDARScanner/Info.plist; sourceTree = SOURCE_ROOT; };
+		A20000010000000000000007 /* LiDARScanner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LiDARScanner.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A30000010000000000000001 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A40000010000000000000001 = {isa = PBXGroup; children = (A40000010000000000000002, A40000010000000000000003, A40000010000000000000004, A40000010000000000000005, A20000010000000000000006); sourceTree = SOURCE_ROOT; };
+		A40000010000000000000002 /* App */ = {isa = PBXGroup; children = (A20000010000000000000001); path = LiDARScanner/App; sourceTree = SOURCE_ROOT; };
+		A40000010000000000000003 /* Features */ = {isa = PBXGroup; children = (A20000010000000000000002); path = LiDARScanner/Features; sourceTree = SOURCE_ROOT; };
+		A40000010000000000000004 /* Models */ = {isa = PBXGroup; children = (A20000010000000000000003); path = LiDARScanner/Models; sourceTree = SOURCE_ROOT; };
+		A40000010000000000000005 /* LiDAR */ = {isa = PBXGroup; children = (A20000010000000000000004, A20000010000000000000005); path = LiDARScanner/LiDAR; sourceTree = SOURCE_ROOT; };
+		A40000010000000000000006 /* Products */ = {isa = PBXGroup; children = (A20000010000000000000007); name = Products; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A50000010000000000000001 /* LiDARScanner */ = {isa = PBXNativeTarget; buildConfigurationList = A60000010000000000000002; buildPhases = (A30000010000000000000002, A30000010000000000000001, A30000010000000000000003); buildRules = (); dependencies = (); name = LiDARScanner; productName = LiDARScanner; productReference = A20000010000000000000007; productType = "com.apple.product-type.application"; };
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A70000010000000000000001 /* Project object */ = {isa = PBXProject; attributes = {LastUpgradeCheck = 1620; TargetAttributes = {A50000010000000000000001 = {CreatedOnToolsVersion = 16.2; }; }; }; buildConfigurationList = A60000010000000000000001; compatibilityVersion = "Xcode 3.2"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = A40000010000000000000001; productRefGroup = A40000010000000000000006; projectDirPath = ""; projectRoot = ""; targets = (A50000010000000000000001); };
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A30000010000000000000002 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A30000010000000000000003 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000010000000000000001, A10000010000000000000002, A10000010000000000000003, A10000010000000000000004, A10000010000000000000005); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A80000010000000000000001 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CODE_SIGNING_ALLOWED = YES; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; INFOPLIST_FILE = LiDARScanner/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 16.0; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; PRODUCT_BUNDLE_IDENTIFIER = com.example.lidarscanner; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Debug; };
+		A80000010000000000000002 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CODE_SIGNING_ALLOWED = YES; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; INFOPLIST_FILE = LiDARScanner/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 16.0; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; PRODUCT_BUNDLE_IDENTIFIER = com.example.lidarscanner; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Release; };
+		A80000010000000000000003 /* Project Debug */ = {isa = XCBuildConfiguration; buildSettings = {CLANG_CXX_LANGUAGE_STANDARD = "gnu++20"; SWIFT_EMIT_LOC_STRINGS = YES; }; name = Debug; };
+		A80000010000000000000004 /* Project Release */ = {isa = XCBuildConfiguration; buildSettings = {CLANG_CXX_LANGUAGE_STANDARD = "gnu++20"; SWIFT_EMIT_LOC_STRINGS = YES; }; name = Release; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A60000010000000000000001 /* Project build configurations */ = {isa = XCConfigurationList; buildConfigurations = (A80000010000000000000003, A80000010000000000000004); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A60000010000000000000002 /* Target build configurations */ = {isa = XCConfigurationList; buildConfigurations = (A80000010000000000000001, A80000010000000000000002); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+	};
+	rootObject = A70000010000000000000001 /* Project object */;
+}
