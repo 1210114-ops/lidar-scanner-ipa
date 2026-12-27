@@ -32,7 +32,7 @@ final class LiDARSessionManager: NSObject, ObservableObject, ARSessionDelegate {
         guard let depth = frame.smoothedSceneDepth ?? frame.sceneDepth else { return }
         Self.processingQueue.async { [weak self] in
             let output = Self.processor.process(frame: frame, depth: depth)
-            Task { @MainActor in if let output { self?.frame = output; self?.status = "" } }
+            Task { @MainActor in self?.frame = output; self?.status = "" }
         }
     }
     nonisolated func session(_ session: ARSession, didFailWithError error: Error) { Task { @MainActor in self.status = "LiDAR session 發生錯誤：\(error.localizedDescription)"; self.isRunning = false } }
