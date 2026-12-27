@@ -38,6 +38,44 @@ struct DepthImageView: View { let frame: CGImage?; let zoom: CGFloat; var body: 
 struct PointCloudView: View { let points: [CloudPoint]; let zoom: CGFloat; var body: some View { Canvas { context, size in for point in points { let x = size.width / 2 + CGFloat(point.x * 90) * zoom; let y = size.height / 2 - CGFloat(point.y * 90) * zoom; context.fill(Path(ellipseIn: CGRect(x: x, y: y, width: 2, height: 2)), with: .color(.orange)) } }.background(.black) } }
 struct GridView: View { let segments: [GridSegment]; let zoom: CGFloat; var body: some View { Canvas { context, size in for segment in segments { var path = Path(); path.move(to: CGPoint(x: size.width / 2 + CGFloat(segment.a.x * 90) * zoom, y: size.height / 2 - CGFloat(segment.a.y * 90) * zoom)); path.addLine(to: CGPoint(x: size.width / 2 + CGFloat(segment.b.x * 90) * zoom, y: size.height / 2 - CGFloat(segment.b.y * 90) * zoom)); context.stroke(path, with: .color(.cyan.opacity(0.65)), lineWidth: 0.6) } }.background(.black) } }
 
-struct MetricCard: View { let mode: ScannerMode; let frame: ProcessedDepthFrame?; let status: String; var body: some View { VStack(alignment: .leading, spacing: 8) { if mode == .depth, let metrics = frame?.metrics { HStack { metric("中心", metrics.center); metric("最近", metrics.nearest); metric("最遠", metrics.farthest); metric("有效", metrics.validRatio.map { Float($0 * 100) }, suffix: "%"); metric("高可信度", metrics.highConfidenceRatio.map { Float($0 * 100) }, suffix: "%") }; LinearGradient(colors: [.red, .orange, .yellow, .green, .cyan, .blue], startPoint: .leading, endPoint: .trailing).frame(height: 8).clipShape(Capsule()) } else if mode == .pointCloud { Text("點數：\(frame?.points.count ?? 0)"); Text("拖移可旋轉視角・僅繪製高可信度的深度像素。") } else if mode == .grid { Text("網格頂點：\(frame?.points.count ?? 0)"); Text("線段：\(frame?.grid.count ?? 0)") } else { Text("點擊畫面選取測量點 A"); Text("測距需要真實有效的深度資料") } if !status.isEmpty { Text(status).font(.footnote).foregroundStyle(.secondary) } }.padding(16).frame(maxWidth: .infinity, alignment: .leading).background(Color.gray.opacity(0.25)).clipShape(RoundedRectangle(cornerRadius: 20)) }
-    @ViewBuilder private func metric(_ label: String, _ value: Float?, suffix: String = " m") -> some View { VStack(alignment: .leading) { Text(label).font(.caption).foregroundStyle(.secondary); Text(value.map { String(format: "%.2f%@", $0, suffix) } ?? "—") } }
+struct MetricCard: View {
+    let mode: ScannerMode
+    let frame: ProcessedDepthFrame?
+    let status: String
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if mode == .depth, let metrics = frame?.metrics {
+                HStack {
+                    metric("中心", metrics.center)
+                    metric("最近", metrics.nearest)
+                    metric("最遠", metrics.farthest)
+                    metric("有效", metrics.validRatio.map { Float($0 * 100) }, suffix: "%")
+                    metric("高可信度", metrics.highConfidenceRatio.map { Float($0 * 100) }, suffix: "%")
+                }
+                LinearGradient(colors: [.red, .orange, .yellow, .green, .cyan, .blue], startPoint: .leading, endPoint: .trailing).frame(height: 8).clipShape(Capsule())
+            } else if mode == .pointCloud {
+                Text("點數：\(frame?.points.count ?? 0)")
+                Text("拖移可旋轉視角・僅繪製高可信度的深度像素。")
+            } else if mode == .grid {
+                Text("網格頂點：\(frame?.points.count ?? 0)")
+                Text("線段：\(frame?.grid.count ?? 0)")
+            } else {
+                Text("點擊畫面選取測量點 A")
+                Text("測距需要真實有效的深度資料")
+            }
+            if !status.isEmpty {
+                Text(status).font(.footnote).foregroundStyle(.secondary)
+            }
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.gray.opacity(0.25))
+        .clipShape(RoundedRectangle(cornerRadius: 20))
+    }
+    @ViewBuilder private func metric(_ label: String, _ value: Float?, suffix: String = " m") -> some View {
+        VStack(alignment: .leading) {
+            Text(label).font(.caption).foregroundStyle(.secondary)
+            Text(value.map { String(format: "%.2f%@", $0, suffix) } ?? "—")
+        }
+    }
 }
