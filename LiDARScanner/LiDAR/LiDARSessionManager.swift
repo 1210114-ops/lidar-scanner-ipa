@@ -16,8 +16,8 @@ final class LiDARSessionManager: NSObject, ObservableObject, ARSessionDelegate {
 
     func start() {
         guard !isRunning else { return }
-        guard ARConfiguration.isSupported else { status = "此裝置不支援 ARKit"; return }
-        guard ARConfiguration.supportsFrameSemantics(.sceneDepth) else { status = "此裝置不支援 LiDAR 深度掃描"; return }
+        guard ARWorldTrackingConfiguration.isSupported else { status = "此裝置不支援 ARKit"; return }
+        guard ARWorldTrackingConfiguration.supportsFrameSemantics(.sceneDepth) else { status = "此裝置不支援 LiDAR 深度掃描"; return }
         switch AVCaptureDevice.authorizationStatus(for: .video) {
         case .authorized: runSession()
         case .notDetermined: AVCaptureDevice.requestAccess(for: .video) { [weak self] granted in Task { @MainActor in granted ? self?.runSession() : self?.denyCamera() } }
@@ -27,7 +27,7 @@ final class LiDARSessionManager: NSObject, ObservableObject, ARSessionDelegate {
 
     func pause() { guard isRunning else { return }; session.pause(); isRunning = false }
     private func denyCamera() { cameraPermissionDenied = true; status = "需要相機權限才能取得 LiDAR 深度資料" }
-    private func runSession() { let configuration = ARWorldTrackingConfiguration(); configuration.frameSemantics = ARConfiguration.supportsFrameSemantics(.smoothedSceneDepth) ? [.sceneDepth, .smoothedSceneDepth] : [.sceneDepth]; session.run(configuration, options: [.resetTracking, .removeExistingAnchors]); isRunning = true; status = "正在取得 LiDAR 資料……" }
+    private func runSession() { let configuration = ARWorldTrackingConfiguration(); configuration.frameSemantics = ARWorldTrackingConfiguration.supportsFrameSemantics(.smoothedSceneDepth) ? [.sceneDepth, .smoothedSceneDepth] : [.sceneDepth]; session.run(configuration, options: [.resetTracking, .removeExistingAnchors]); isRunning = true; status = "正在取得 LiDAR 資料……" }
     nonisolated func session(_ session: ARSession, didUpdate frame: ARFrame) {
         guard let depth = frame.smoothedSceneDepth ?? frame.sceneDepth else { return }
         Self.processingQueue.async { [weak self] in
